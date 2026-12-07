@@ -1,0 +1,9 @@
+Package: com.alexanderclin.appmutefab
+Name: AppMuteFAB
+Version: 0.1.0
+Architecture: iphoneos-arm64
+Description: Universal in-app mute toggle controlled by a floating action button (FAB). Inject into any UIKit app to mute/unmute that app's media players.
+Maintainer: Alexander Lin
+Author: Alexander Lin
+Section: Tweaks
+Depends: mobilesubstrate

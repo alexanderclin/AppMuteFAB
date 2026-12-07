@@ -5,14 +5,19 @@
 - ✅ All local work is DONE: full Theos project, git repo initialised on
   `main`, initial commit made, and tag `v0.1.0` created locally.
 - ✅ **Repo created** 2026-12-07: https://github.com/alexanderclin/AppMuteFAB
-  (public, empty at creation). Files are pushed via the Muse GitHub
-  connector as a snapshot commit on `main` (local git history / tag do
-  not transfer through the connector). The Build workflow publishes
-  the v0.1.0 Release on a `main` push as well as on a `v*` tag push.
-  Still watch for the account-level risk from Nov 29–30, 2026: Actions
-  runs were failing in ~1s because the GitHub account was
-  **billing-locked** — if the run dies instantly, clear that at
-  https://github.com/settings/billing and re-run.
+  (public, empty at creation). All 14 files are on remote `main`
+  (per-file connector pushes; the workflow file went in via the GitHub
+  web UI because the GitHub App lacks the Workflows permission).
+  The Build workflow publishes the v0.1.0 Release on a `main` push
+  as well as on a `v*` tag push.
+- **Build history:** Run #1 (51s) — setup/Theos/SDK passed, failed at
+  `make package`: `FABController.m` used deprecated
+  `UIApplication.keyWindow`, a hard error under the iOS 26 SDK.
+  Fixed in c1d3586 (scene-based window lookup). The 51s run also
+  proved the Nov 29 billing lock is gone. Run #2 — never executed:
+  queued 15 min, cancelled by GitHub for macOS arm64 runner capacity
+  ("job was not acquired by Runner"). This PUSH.md update push
+  re-triggers the Build workflow on `main`.
 
 ## Remaining steps (in order)
 

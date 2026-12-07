@@ -54,7 +54,19 @@ static const CGFloat kFABEdgeMargin = 12.0;
             }
         }
     }
-    return [UIApplication sharedApplication].keyWindow;
+    // Fallback: any window from any connected scene. UIApplication.keyWindow
+    // is deprecated and treated as an error (-Werror) by current SDKs, so it
+    // must not be referenced. Returning nil is fine — installFAB retries.
+    for (UIScene *scene in [UIApplication sharedApplication].connectedScenes) {
+        if (![scene isKindOfClass:[UIWindowScene class]]) {
+            continue;
+        }
+        UIWindow *window = ((UIWindowScene *)scene).windows.firstObject;
+        if (window) {
+            return window;
+        }
+    }
+    return nil;
 }
 
 #pragma mark - Install

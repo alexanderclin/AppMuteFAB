@@ -29,7 +29,10 @@ jobs:
           mkdir -p "$THEOS/sdks"
           cp -R iPhoneOS16.5.sdk "$THEOS/sdks/"
 
-      - name: Build package
+      - name: Install ldid
+              run: brew install ldid
+              
+              - name: Build package
         run: |
           export THEOS="$HOME/theos"
           make package FINALPACKAGE=1
